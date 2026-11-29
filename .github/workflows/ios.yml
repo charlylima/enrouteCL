@@ -2,7 +2,7 @@ name: Compile on iOS
 
 on:
   push:
-    branches: [ develop ]
+    branches: ['**']
     paths-ignore: &paths-ignore
       - ".gitignore"
       - "README.md"

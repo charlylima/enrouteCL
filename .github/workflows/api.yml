@@ -2,7 +2,7 @@ name: API Documentation
 
 on:
   push:
-    branches: [ develop ]
+    branches: ['**']
     paths-ignore:
       - ".gitignore"
       - "README.md"
@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write  # push to the gh-pages branch
+  contents: read
 
 # A newer push supersedes the builds of an older one
 concurrency:
@@ -40,10 +40,3 @@ jobs:
       run: |
         doxygen
         mv APIdoc ..
-    - name: Publish Documentation
-      if: github.ref == 'refs/heads/develop'
-      uses: JamesIves/github-pages-deploy-action@v4
-      with:
-        branch: gh-pages
-        folder: APIdoc
-        target-folder: APIdoc

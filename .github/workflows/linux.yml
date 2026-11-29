@@ -2,7 +2,7 @@ name: Compile on Linux
 
 on:
   push:
-    branches: [ develop ]
+    branches: ['**']
     paths-ignore: &paths-ignore
       - ".gitignore"
       - "README.md"
@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write  # gh release upload to developerBuilds
+  contents: read
 
 # A newer push supersedes the builds of an older one
 concurrency:
@@ -100,10 +100,3 @@ jobs:
       run: |
         linuxdeploy-x86_64.AppImage --appdir app --output appimage
         mv *-x86_64.AppImage enroute-Linux.AppImage
-    - name: Upload to developerBuilds
-      if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
-      run: |
-        gh release upload --clobber developerBuilds ../enroute-Linux.AppImage
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      working-directory: enroute
