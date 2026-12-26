@@ -37,3 +37,7 @@ generatedSources/vendor
 
 # Personal Claude Code permission grants (machine-specific)
 .claude/settings.local.json
+
+3rdParty/android/
+3rdParty/qt/
+3rdParty/qt-installer/
